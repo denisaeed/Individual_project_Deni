@@ -29,13 +29,13 @@ Raw sequencing data was downloaded and then imported to galaxy
 ## Visualization of the results
 - Histogram: shows distrubution of p-values from the statistical tests performed on all analyzed genes. It was used to give an overview of the p-values and help examine the results of the statistucal analysis
 
- -Heatmap: displays the gene expression patterns of selected differentially expressed genes across all six samples. Heatmaps visualiizes the similarities and differences in gene expression between the mock and RSV-treated groups
+ - Heatmap: displays the gene expression patterns of selected differentially expressed genes across all six samples. Heatmaps visualiizes the similarities and differences in gene expression between the mock and RSV-treated groups
 
-  -Volcano plot: Shows the relationship between chnages in gene expression ( log2 fold chang)e and adjusted p values for all analyzed genes. It was chosen to identify genes that were significantly upregulated or downregulated in the RSV-treated samples cimpare to the mock samples
+  - Volcano plot: Shows the relationship between chnages in gene expression ( log2 fold chang)e and adjusted p values for all analyzed genes. It was chosen to identify genes that were significantly upregulated or downregulated in the RSV-treated samples cimpare to the mock samples
 
-  -Scatter plot: Compares the mean gene expression in mock samples with the mean gene expression in RSV trated samples for the top 10 upregulated and top 10 downregulated genes. This plot was chosen to highlight genes with the largest differences between the groups
+  - Scatter plot: Compares the mean gene expression in mock samples with the mean gene expression in RSV trated samples for the top 10 upregulated and top 10 downregulated genes. This plot was chosen to highlight genes with the largest differences between the groups
 
-  -Boxplots: shows the expression levels of six selected genes (CPLX2, GBP4, HR, OASL, RSAD2 and TJP3) in the mock and RSV treated samples. Chosen to compare gene expressoon between the two groups and visualize the difference in expression levels.
+  - Boxplots: shows the expression levels of six selected genes (CPLX2, GBP4, HR, OASL, RSAD2 and TJP3) in the mock and RSV treated samples. Chosen to compare gene expressoon between the two groups and visualize the difference in expression levels.
 
   - KEGG dot plot: displays the enriched KEGG pathways identified in the pathway analysis. it was chosen to summarize the enriched pathways and show their gene ratios and adjusted p-values
  
