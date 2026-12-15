@@ -7,6 +7,8 @@ library("RColorBrewer")
 library(dplyr)
 library(purrr)
 library(ggplot2)
+library(pheatmap)
+library(ggrepel)
 
 #Important data into R
 #Skapa lista på datan som ska importeras
@@ -30,23 +32,18 @@ count_table <- list(SRR11517750, SRR11517751, SRR11517752,
 geneIDmock <- read.table("geneIDmock.tabular", header = FALSE, sep = "\t")
 
 #Titta på taballerna och se 
-View(count_table)
-> View(df)
-> View(count_table)
-> head(count_table)
 
 #Slå ihop count-tabellen med genannoteringen
 counts_updated <- merge(count_table, geneIDmock,
                         by.x = "Geneid",
                         by.y = "ENTREZID")
 dim(counts_updated)
-[1] 28395     8
+
 # 28395 rader vilket är gener, 8 kolumner an med Geneid och 1 kolumn med symbol, 6 count kolumner
 
 #Kontrollera om det finns några saknade värden (NA) i tabellen
 table(is.na(counts_updated))
-FALSE   TRUE 
-226543    617 
+
 #FALSE = 226543 antal celler som innehåller ett värde och inte är NA.
 #True=617 antal celler som innehåller saknade
 # Ta bort rader som innehåller saknade värden (NA)
@@ -84,18 +81,8 @@ colnames(md) <- "SampleID"
 md$Group <- rep(c("mock", "treated"), times = c(3, 3))
  
 #Kontrollera metadatafilen
-> View(md)
-> md
-SampleID   Group
-1 SRR11517750    mock
-2 SRR11517751    mock
-3 SRR11517752    mock
-4 SRR11517753 treated
-5 SRR11517754 treated
-6 SRR11517755 treated
-# Ange Group som en faktor
-metadata$Group <- factor(metadata$Group,
-                         levels = c("mock", "treated"))
+View(md)
+
 #Skapa en metadatafil i R
 
 #Hämta provnamnen från count-tabellen
@@ -103,9 +90,6 @@ metadata <- data.frame(colnames(counts_updated)[-1])
 
 #Byt namn på kolumnen till SampleID
 colnames(metadata) <- "SampleID"
-
-#Ange vilka prover som tillhör mock respektive treated
-  metadata$Group <- rep(c("mock", "treated"), times = c(3, 3))
 
 #Ange provtyp
 metadata$Sampletype <- "A595-ACE2"
@@ -130,26 +114,10 @@ metadata$instrument <- rep("NextSeq500", times = 6)
 
 #Ange Group som en faktor
 metadata$Group <- factor(metadata$Group,
-                             +                          levels = c("mock", "treated"))
+                                                      levels = c("mock", "treated"))
 #Visa metadatafilen
 View(metadata)
 
-#Kontrollera metadata
-metadata
-SampleID   Group Sampletype     Organism  Treatment       Strain MOI
-1 SRR11517750    mock  A595-ACE2 Homo sapiens       Mock           NA   0
-2 SRR11517751    mock  A595-ACE2 Homo sapiens       Mock           NA   0
-3 SRR11517752    mock  A595-ACE2 Homo sapiens       Mock           NA   0
-4 SRR11517753 treated  A595-ACE2 Homo sapiens SARS-Cov-2 USA-WA1/2020 0.2
-5 SRR11517754 treated  A595-ACE2 Homo sapiens SARS-Cov-2 USA-WA1/2020 0.2
-6 SRR11517755 treated  A595-ACE2 Homo sapiens SARS-Cov-2 USA-WA1/2020 0.2
-Time instrument
-1 24 hrs NextSeq500
-2 24 hrs NextSeq500
-3 24 hrs NextSeq500
-4 24 hrs NextSeq500
-5 24 hrs NextSeq500
-6 24 hrs NextSeq500
 
 #Spara metadata som en CSV-fil
 write.csv(metadata, "metadata.csv", row.names = FALSE)
@@ -431,9 +399,6 @@ top_genes
 #Hämta namnen på de utvalda generna
 top_genes <- rownames(top_genes)
 
-#Visa de utvalda gen-namnen
-> top_genes
-
 #Hämta genuttrycket för de 20 utvalda generna
 top_genes_expression <- gene_expression[
   rownames(gene_expression) %in% top_genes, ]
@@ -647,3 +612,5 @@ ggplot(pca_data, aes(x = PC1, y = PC2, color = Group)) +
   theme_bw() +
   ggtitle("PCA plot")
 
+
+#Ai användes för att felsöka när koden inte fungerade
