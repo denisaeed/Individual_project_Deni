@@ -25,6 +25,12 @@ Raw sequencing data was downloaded and then imported to galaxy
 
 - Pathway analysis: KEGG pathway enrichment analysis was used to find out which biological processes or pathways that were linked to the genes that showed significant changes in expresii (between mock and rsv treated samples)
 
+  ## Biological question
+
+How does RSV treatment affect gene expression in cells?
+
+The aim of this analysis was to identify differentially expressed genes between mock and RSV-treated samples and investigate which biological pathways may be associated with these changes.
+
 
 ## Visualization and interpretation of the results
 - Histogram of p-values: The histogram shows the distribution of p-values from the statistical tests performed on all analyzed genes. It provides an overview of the statistical results and helps identify whether many genes show evidence of differences between the two groups. Low p-values indicate stronger statistical evidence for differences in gene expression, but do not necessarily mean that the differences are biologically important.
