@@ -31,13 +31,9 @@ Raw sequencing data was downloaded and then imported to galaxy
 
 - Heatmap: The heatmap displays the expression patterns of the 20 genes with the highest positive log2 fold change across all six samples. The colors represent relative gene expression levels after column scaling. The heatmap shows differences in expression patterns between the mock and treated samples. The higher expression of these selected genes in the treated group is consistent with the positive log2 fold changes found in the statistical analysis.
 
-- Volcano plot: The volcano plot shows the relationship between log2 fold change and adjusted p-values for all analyzed genes. The analysis identified 39 significantly upregulated genes and 11 significantly downregulated genes, using an adjusted p-value below 0.05 and an absolute log2 fold change above 1.
+- Volcano plot: The volcano plot shows the relationship between log2 fold change and adjusted p-values for all analyzed genes. The analysis identified 39 significantly upregulated genes and 11 significantly downregulated genes, using an adjusted p-value below 0.05 and an absolute log2 fold change above 1. This indicates that treatment was associated with changes in the expression of several genes. Upregulated genes had higher expression in the treated samples, while downregulated genes had lower expression compared with the mock samples.
 
-This indicates that treatment was associated with changes in the expression of several genes. Upregulated genes had higher expression in the treated samples, while downregulated genes had lower expression compared with the mock samples.
-
-- Scatter plot: The scatter plot compares the mean gene expression in the mock samples with the mean expression in the treated samples for the 10 most upregulated and 10 most downregulated genes. Genes further from the diagonal line show larger differences in expression between the groups.
-
-The plot makes it easier to identify genes with strong expression changes and supports the results from the differential expression analysis.
+- Scatter plot: The scatter plot compares the mean gene expression in the mock samples with the mean expression in the treated samples for the 10 most upregulated and 10 most downregulated genes. Genes further from the diagonal line show larger differences in expression between the groups.The plot makes it easier to identify genes with strong expression changes and supports the results from the differential expression analysis.
 
 - Boxplots: The boxplots show the expression levels of six selected genes across the mock and treated samples. The genes are CPLX2, GBP4, HR, OASL, RSAD2 and TJP3.
 The plots show differences in expression between the two groups. The adjusted p-values indicate statistically significant differences for these selected genes. For example, OASL and RSAD2 show higher expression in the treated samples. This may indicate that these genes are involved in a biological response to the treatment.
