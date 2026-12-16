@@ -26,21 +26,45 @@ Raw sequencing data was downloaded and then imported to galaxy
 - Pathway analysis: KEGG pathway enrichment analysis was used to find out which biological processes or pathways that were linked to the genes that showed significant changes in expresii (between mock and rsv treated samples)
 
 
-## Visualization of the results
-- Histogram: shows distrubution of p-values from the statistical tests performed on all analyzed genes. It was used to give an overview of the p-values and help examine the results of the statistucal analysis
+## Visualization and interpretation of the results
 
- - Heatmap: displays the gene expression patterns of selected differentially expressed genes across all six samples. Heatmaps visualiizes the similarities and differences in gene expression between the mock and RSV-treated groups
+1. Histogram of p-values
 
-  - Volcano plot: Shows the relationship between chnages in gene expression ( log2 fold chang)e and adjusted p values for all analyzed genes. It was chosen to identify genes that were significantly upregulated or downregulated in the RSV-treated samples cimpare to the mock samples
+The histogram shows the distribution of p-values from the statistical tests performed on all analyzed genes. It provides an overview of the statistical results and helps identify whether many genes show evidence of differences between the two groups. Low p-values indicate stronger statistical evidence for differences in gene expression, but do not necessarily mean that the differences are biologically important.
 
-  - Scatter plot: Compares the mean gene expression in mock samples with the mean gene expression in RSV trated samples for the top 10 upregulated and top 10 downregulated genes. This plot was chosen to highlight genes with the largest differences between the groups
+2. Heatmap
 
-  - Boxplots: shows the expression levels of six selected genes (CPLX2, GBP4, HR, OASL, RSAD2 and TJP3) in the mock and RSV treated samples. Chosen to compare gene expressoon between the two groups and visualize the difference in expression levels.
+The heatmap displays the expression patterns of the 20 genes with the highest positive log2 fold change across all six samples. The colors represent relative gene expression levels after column scaling. The heatmap shows differences in expression patterns between the mock and treated samples. The higher expression of these selected genes in the treated group is consistent with the positive log2 fold changes found in the statistical analysis.
 
-  - KEGG dot plot: displays the enriched KEGG pathways identified in the pathway analysis. it was chosen to summarize the enriched pathways and show their gene ratios and adjusted p-values
- 
-  - PCA plot: shows the distrubution of the six samples based on their overall gene expression profiles. PCA was chosen to explore similarities and differences between samples and asses if the two treatment groups cluster separately
+3. Volcano plot
 
+The volcano plot shows the relationship between log2 fold change and adjusted p-values for all analyzed genes. The analysis identified 39 significantly upregulated genes and 11 significantly downregulated genes, using an adjusted p-value below 0.05 and an absolute log2 fold change above 1.
+
+This indicates that treatment was associated with changes in the expression of several genes. Upregulated genes had higher expression in the treated samples, while downregulated genes had lower expression compared with the mock samples.
+
+4. Scatter plot
+
+The scatter plot compares the mean gene expression in the mock samples with the mean expression in the treated samples for the 10 most upregulated and 10 most downregulated genes. Genes further from the diagonal line show larger differences in expression between the groups.
+
+The plot makes it easier to identify genes with strong expression changes and supports the results from the differential expression analysis.
+
+5. Boxplots
+
+The boxplots show the expression levels of six selected genes across the mock and treated samples. The genes are CPLX2, GBP4, HR, OASL, RSAD2 and TJP3.
+
+The plots show differences in expression between the two groups. The adjusted p-values indicate statistically significant differences for these selected genes. For example, OASL and RSAD2 show higher expression in the treated samples. This may indicate that these genes are involved in a biological response to the treatment.
+
+6. KEGG pathway dot plot
+
+The KEGG dot plot shows the enriched pathways identified in the pathway analysis. The analysis identified pathways such as Influenza A, Human papillomavirus infection and Hepatitis C.
+
+These pathway names do not mean that the samples were infected with these viruses. Instead, the pathways may contain genes involved in shared cellular processes or immune responses. The results suggest that some of the genes affected by the treatment are also involved in biological processes represented in these pathways.
+
+7. PCA plot
+
+The PCA plot shows the distribution of the six samples based on their overall gene expression profiles. The first principal component (PC1) explains 77.96% of the variation, while the second principal component (PC2) explains 18.26%. Together, they explain 96.22% of the total variation.
+
+The PCA plot helps visualize similarities and differences between the samples and can show whether the mock and treated groups have different overall gene expression profiles.
   
   
 
